@@ -43,6 +43,8 @@ Perangkat mengurus kalibrasi, tara, dan stabilitas pembacaan. API menerima berat
 
 Buat Blueprint menggunakan `render.yaml`. Konfigurasi memilih paket Starter dengan disk persisten 1 GB untuk SQLite. Dashboard meminta `SCHOOL_CODE`, `SCHOOL_NAME` dan lima PIN peran yang berbeda, masing-masing 6–12 digit. Render membuat `SESSION_SECRET` dan `SCALE_TOKEN` secara otomatis. Gunakan token perangkat hanya pada perangkat atau gateway yang mengirim pembacaan. Endpoint pemeriksaan layanan adalah `/health`.
 
+Jika deploy berhenti dengan pesan **Konfigurasi TIMBANG belum valid**, log startup mencantumkan nama variabel yang perlu diperbaiki. Pada layanan yang sudah dibuat, buka **Environment**, simpan variabel di layanan `timbang-mbg`, lalu jalankan **Save, rebuild, and deploy**. Isi nilai rahasia langsung di Render.
+
 Deploy ini melayani **satu sekolah per instans**. Untuk pilot sekolah sungguhan, isi variabel lingkungan opsional `SCHOOL_PROFILE` dengan daftar kelas dan lima daftar menu berurutan Senin sampai Jumat. Setiap `portion` adalah berat total porsi hidangan untuk satu kelas, dalam kg. Daftar kosong menandai hari tanpa jadwal. Contoh singkat:
 
 ```json

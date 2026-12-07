@@ -8,11 +8,37 @@ const production = process.env.NODE_ENV === 'production';
 const demo = !production && !process.env.SESSION_SECRET;
 const roles = { guru: 'Wali kelas', sppg: 'Operator SPPG', admin: 'Admin sekolah', dlh: 'DLH', peneliti: 'Peneliti' };
 const pins = Object.fromEntries(Object.keys(roles).map((role, i) => [role, process.env[role.toUpperCase() + '_PIN'] || (demo ? String(111111 * (i + 1)) : '')]));
-const school = { code: process.env.SCHOOL_CODE || 'BKL01', name: process.env.SCHOOL_NAME || 'SD Percontohan Bengkulu' };
+const school = { code: process.env.SCHOOL_CODE?.trim() || 'BKL01', name: process.env.SCHOOL_NAME?.trim() || 'SD Percontohan Bengkulu' };
 const secret = process.env.SESSION_SECRET || randomUUID();
 const scaleToken = process.env.SCALE_TOKEN || (demo ? 'timbang-local-demo' : '');
-if (!demo && (!process.env.SCHOOL_CODE || !process.env.SCHOOL_NAME || !process.env.SESSION_SECRET || secret.length < 32 || scaleToken.length < 24 || new Set(Object.values(pins)).size !== 5 || Object.values(pins).some(pin => !/^\d{6,12}$/.test(pin)))) {
-  throw Error('Isi konfigurasi sekolah, rahasia sesi, token perangkat, dan lima PIN berbeda (6–12 digit).');
+if (!demo) {
+  const issues = [];
+  const pinGroups = new Map();
+  for (const key of ['SCHOOL_CODE', 'SCHOOL_NAME']) {
+    if (!process.env[key]?.trim()) issues.push(key + ' belum diisi');
+  }
+  for (const [key, minimum] of [['SESSION_SECRET', 32], ['SCALE_TOKEN', 24]]) {
+    const value = process.env[key];
+    if (!value?.trim()) issues.push(key + ' belum diisi');
+    else if (value.trim().length < minimum) issues.push(key + ' harus memiliki minimal ' + minimum + ' karakter');
+  }
+  for (const [role, pin] of Object.entries(pins)) {
+    const key = role.toUpperCase() + '_PIN';
+    if (!pin.trim()) issues.push(key + ' belum diisi');
+    else if (!/^\d{6,12}$/.test(pin)) issues.push(key + ' harus berisi 6–12 digit tanpa spasi');
+    else {
+      if (!pinGroups.has(pin)) pinGroups.set(pin, []);
+      pinGroups.get(pin).push(key);
+    }
+  }
+  for (const keys of pinGroups.values()) {
+    if (keys.length > 1) issues.push(keys.join(', ') + ' harus berbeda satu sama lain');
+  }
+  if (issues.length) {
+    console.error('Konfigurasi TIMBANG belum valid. Periksa variabel lingkungan berikut.');
+    for (const issue of issues) console.error('- ' + issue);
+    process.exit(1);
+  }
 }
 
 const defaultClasses = ['4A', '4B', '5A', '5B', '6A', '6B'];

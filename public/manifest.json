@@ -1,0 +1,13 @@
+{
+  "id": "/",
+  "name": "TIMBANG · Catatan Sisa Makanan MBG",
+  "short_name": "TIMBANG",
+  "lang": "id",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf7f0",
+  "theme_color": "#1f6f5c",
+  "icons": [
+    { "src": "/icon.webp", "sizes": "192x192", "type": "image/webp" }
+  ]
+}

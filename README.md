@@ -41,7 +41,11 @@ Perangkat mengurus kalibrasi, tara, dan stabilitas pembacaan. API menerima berat
 
 ## Deploy ke Render
 
-Buat Blueprint menggunakan `render.yaml`. Konfigurasi memilih paket Starter dengan disk persisten 1 GB untuk SQLite. Dashboard meminta `SCHOOL_CODE`, `SCHOOL_NAME` dan lima PIN peran yang berbeda, masing-masing 6–12 digit. Render membuat `SESSION_SECRET` dan `SCALE_TOKEN` secara otomatis. Gunakan token perangkat hanya pada perangkat atau gateway yang mengirim pembacaan. Endpoint pemeriksaan layanan adalah `/health`.
+Gunakan Blueprint `render.yaml`. Konfigurasi memilih paket Starter dengan disk persisten 1 GB untuk SQLite. Render membuat `SESSION_SECRET` dan `SCALE_TOKEN` secara otomatis. Endpoint pemeriksaan layanan adalah `/health`.
+
+Setelah deploy, buka **Shell** untuk layanan `timbang-mbg` dan jalankan `npm run access` untuk melihat kode sekolah dan PIN per peran. Profil bawaan menggunakan kode `BKL01` dan membuat PIN awal unik dari rahasia layanan. Nilai awal stabil selama kode sekolah dan `SESSION_SECRET` tetap sama. Bagikan tiap PIN hanya kepada pihak yang berhak memakai peran tersebut. Token perangkat diperuntukkan bagi perangkat atau gateway pengirim pembacaan.
+
+Untuk mengganti profil dan PIN, tetapkan `SCHOOL_CODE`, `SCHOOL_NAME`, dan variabel PIN yang ingin Anda ganti (`GURU_PIN`, `SPPG_PIN`, `ADMIN_PIN`, `DLH_PIN`, atau `PENELITI_PIN`) di **Environment**. PIN yang diatur sendiri harus berbeda dan berisi 6–12 digit.
 
 Jika deploy berhenti dengan pesan **Konfigurasi TIMBANG belum valid**, log startup mencantumkan nama variabel yang perlu diperbaiki. Pada layanan yang sudah dibuat, buka **Environment**, simpan variabel di layanan `timbang-mbg`, lalu jalankan **Save, rebuild, and deploy**. Isi nilai rahasia langsung di Render.
 

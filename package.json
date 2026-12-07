@@ -7,6 +7,7 @@
   "scripts": {
     "start": "node server.mjs",
     "simulate": "node scripts/simulate-scale.mjs",
+    "access": "node scripts/show-access.mjs",
     "test": "node --test tests/*.test.mjs"
   }
 }

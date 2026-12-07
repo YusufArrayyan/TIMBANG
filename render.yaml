@@ -21,17 +21,3 @@ services:
         generateValue: true
       - key: SCALE_TOKEN
         generateValue: true
-      - key: SCHOOL_CODE
-        sync: false
-      - key: SCHOOL_NAME
-        sync: false
-      - key: GURU_PIN
-        sync: false
-      - key: SPPG_PIN
-        sync: false
-      - key: ADMIN_PIN
-        sync: false
-      - key: DLH_PIN
-        sync: false
-      - key: PENELITI_PIN
-        sync: false
